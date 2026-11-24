@@ -94,6 +94,12 @@ ORIGINAIS = {
     "IBAMA_Areas_Embargadas_PANGIA20260920.gpkg": ("Embargos PANGIA 2026 bruto (com pontos e registros sem geometria)",
                                                    "origem do arquivo _Poligonos"),
     "IBAMA_Areas_Embargadas_PANGIA20251023.gpkg": ("Embargos PANGIA 2025 bruto", "origem do arquivo _Poligonos"),
+    "SFB_Floresta_TipoB_CNFP2025.gpkg": ("SFB CNFP 2025: Florestas Públicas Não Destinadas Tipo B (1.742 glebas, 48,1 Mha)",
+        "estimativas de FPND (Computo_Planaveg_2026_FPND_TipoB_CNFP2025.xlsx; scripts fora dos repositórios)"),
+    "INCRA_Imoveis_Publicos_Nao_Destinados.gpkg": ("Glebas públicas não destinadas (667 polígonos, 15,8 Mha); usado como FPND na estimativa de 25/10/2026",
+        "referência (substituído pelo SFB_Floresta_TipoB_CNFP2025)"),
+    "Projetos_Restauracao_ASL20261030.gpkg": ("Projetos de restauração ASL/ICMBio (camada Restauração_ImpDireto, 308 polígonos)",
+        "referência (não usado no cômputo)"),
     "FUNBIO_Areas_Restauracao_20261023.gpkg": ("FUNBIO: áreas de restauração (5 camadas)",
         f"{R_COMP}: consolidar_funbio.py -> Insumos/IN_FUNBIO_2026 (classe 4)"),
     "IBAMA_Areas_Embargadas_MonitoRAD2026.gpkg": ("MonitoRAD 2026 (IBAMA): análise de NDVI e polígonos dos embargos",
@@ -261,6 +267,10 @@ def classificar(rel):
         return info("Relatório", "Cômputo 2026 - validação da FUNBIO e sobreposição entre projetos (classe 4)", R_COMP,
                     obs="Validação das 5 camadas da FUNBIO e sobreposições com as classes 1 a 5 (decisões de 23/10/2026); "
                         "o insumo IN_FUNBIO_2026 está no zip de Insumos")
+    if p.startswith("computo_planaveg_2026/validacao_asl/"):
+        return info("Relatório", "Cômputo 2026 - validação da ASL e sobreposição com o cômputo (classe 4)", R_COMP,
+                    obs="Validação dos 308 polígonos da ASL e sobreposições com as classes 1 a 11 (decisões de 04/11/2026); "
+                        "o insumo IN_ASL_2026 está no zip de Insumos")
     if p.startswith("computo_planaveg_2026/validacao_monitorad/"):
         return info("Relatório", "Cômputo 2026 - consolidação do MonitoRAD e sobreposição entre projetos (classe 2)", R_COMP,
                     obs="Polígonos 'Com indício de recuperação' consolidados e sobreposições entre as classes 1 a 5 "
@@ -356,6 +366,10 @@ def destino_rel(rel, codigo, grupo, membro=None):
         r = codigo[len(G):].strip("\\ ")
         if "<" in r or (membro and codigo.endswith("\\")):
             r = str(PureWindowsPath(r) / nome) if not "<" in r else str(PureWindowsPath(r).parent / nome)
+        elif membro and PureWindowsPath(r).name.lower() != nome.lower():
+            # zip com mais de um arquivo e caminho_no_codigo de um arquivo só (ex.: visualizacao_Brasil.zip com o
+            # _rodar_viz_monitorad.py): os outros membros vão para a mesma pasta, com o próprio nome (05/11/2026)
+            r = str(PureWindowsPath(r).parent / nome)
         return r
     if codigo.startswith(SICAR_BRUTO):
         return "_SICAR_bruto\\" + nome                 # o código lê pastas por estado: conversão manual

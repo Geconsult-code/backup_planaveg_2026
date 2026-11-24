@@ -194,6 +194,17 @@ criados à parte, no mesmo padrão dos existentes. Em 24/10/2026, para o cômput
 (`Hierarquia\Tier4_Outros_Projetos\Tier4_Outros_Projetos.zip`) foi refeito do zero, porque o arquivo da classe mudou de nome
 (`P2_Outros_Projetos_2026.gpkg`) e o antigo não deve ser restaurado; o original da FUNBIO e `Validacao_FUNBIO\` foram
 acrescentados à parte; os demais zips, pelo `atualizar_backup.py`.
+Em 04/11/2026, para o ajuste das partes FORA (bioma/UF mais próximos; cômputo v1.2.1, visualização v2.0.1): 14 zips
+pelo `atualizar_backup.py` (Reporte_Final, visualização Brasil e logs, classe 2); acrescentados à parte os originais
+`SFB_Floresta_TipoB_CNFP2025.gpkg`, `INCRA_Imoveis_Publicos_Nao_Destinados.gpkg` e `Projetos_Restauracao_ASL20261030.gpkg`
+e as planilhas de análise da pasta `Computo_Planaveg_2026` (FPND, CAR não usado, áreas por bioma e UF, comparativos).
+Em 05/11/2026, para o cômputo v1.3.0 (ASL na classe 4) e a visualização v2.1.0: 21 zips pelo `atualizar_backup.py`
+(classes 4, 5, 7, 9 e 11, Insumos com `IN_ASL_2026.gpkg`, Reporte_Final, visualização Brasil, UFs e logs); `Validacao_ASL\`
+acrescentada à parte. Nessa rodada o `_rodar_viz_monitorad.py` do zip da visualização Brasil foi gravado com o conteúdo do
+GeoPackage: o manifesto dava a todos os membros desse zip o destino do GeoPackage (o `caminho_no_codigo` do zip é um arquivo
+só). Corrigido em `organizar_backup.py` (`destino_rel`: membro com outro nome vai para a mesma pasta, com o próprio nome) e o
+zip foi refeito com o script certo.
+Não deixe a pasta `--antigos` dentro do Dropbox (ela é só para conferência, fora do backup).
 
 ### Manifesto
 
