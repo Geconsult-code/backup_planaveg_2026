@@ -281,6 +281,13 @@ def classificar(rel):
                     rf"{G}\Computo_Planaveg_2026\Reporte_Final_VS_projetos\ ", "não - produto final",
                     "Versão de 30/11/2026: classes 1 a 5 só com a VS qualificada dentro dos polígonos; classes 6 a 11 "
                     "iguais ao Reporte_Final; não substitui o Reporte_Final no backup")
+    if p.startswith("computo_planaveg_2026/origem_projetos/"):
+        return info("Produto final", "Cômputo 2026 - origem territorial dos projetos (classes 1 a 5)", R_COMP,
+                    "origem_projetos.py (Origem_Projetos)", "",
+                    rf"{G}\Computo_Planaveg_2026\Origem_Projetos\ ", "não - produto final",
+                    "Versão de 07/12/2026: área e % de cada projeto (polígonos originais e VS dentro dos projetos, "
+                    "vs2224q e vs22q) em TI, UC (CNUC), territórios quilombolas, assentamentos, CAR (dissolvido) e "
+                    "outros territórios; sobreposições não exclusivas (soma pode passar de 100%)")
     if p.startswith("computo_planaveg_2026/estimativa_vs_classes_1a5/"):
         return info("Relatório", "Cômputo 2026 - VS dentro dos projetos (classes 1 a 5), arranjos e atributos", R_COMP,
                     "estimar_vs_classes_1a5.py, arranjos_vs_projetos.py, gerar_reporte_vs_projetos.py", "",

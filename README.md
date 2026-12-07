@@ -48,6 +48,7 @@ Quase tudo está em `.zip`; cada zip guarda os arquivos de uma pasta de trabalho
 | `Computo_Planaveg_2026\Reporte_Final` | Reporte final (Total e uma camada por classe, duas versões da VS) | `Computo_Planaveg_2026\Reporte_Final` |
 | `Computo_Planaveg_2026\Visualizacao` | Produto de visualização (Brasil, por UF e logs) | `Computo_Planaveg_2026\Visualizacao` |
 | `Computo_Planaveg_2026\Reporte_Final_VS_projetos` | Reporte com as classes 1 a 5 contadas só pela VS qualificada dentro dos projetos (30/11/2026; classes 6 a 11 iguais ao `Reporte_Final`) | `Computo_Planaveg_2026\Reporte_Final_VS_projetos` |
+| `Computo_Planaveg_2026\Origem_Projetos` | Origem territorial dos projetos das classes 1 a 5 (07/12/2026): área e % em TI, UC, quilombolas, assentamentos, CAR e outros territórios, nos polígonos originais e na VS dentro dos projetos (vs2224q e vs22q) | `Computo_Planaveg_2026\Origem_Projetos` |
 | `Computo_Planaveg_2026\Estimativa_VS_Classes_1a5` | VS dentro dos projetos por peça, arranjos de implementação, atributos dos projetos sem VS e os scripts dessas análises (17 a 30/11/2026) | `Computo_Planaveg_2026\Estimativa_VS_Classes_1a5` |
 | `Computo_Planaveg_2026\Estimativas_FPND_CAR` | Cruzamentos do cômputo e da VS com as FPND Tipo B e com o CAR não usado (25/10 a 04/11/2026) | `Computo_Planaveg_2026\Estimativas_FPND_CAR` |
 | `_Registros_PLANAVEG_TEMP_202612.zip` | Scripts auxiliares, logs e CSVs soltos da pasta de trabalho `D:\PLANAVEG_TEMP` | copiado sem extrair |
