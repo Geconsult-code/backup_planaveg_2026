@@ -275,6 +275,24 @@ def classificar(rel):
         return info("Relatório", "Cômputo 2026 - consolidação do MonitoRAD e sobreposição entre projetos (classe 2)", R_COMP,
                     obs="Polígonos 'Com indício de recuperação' consolidados e sobreposições entre as classes 1 a 5 "
                         "(decisões de 20/10/2026); o insumo IN_MonitoRAD_2026 também está no zip de Insumos")
+    if p.startswith("computo_planaveg_2026/reporte_final_vs_projetos/"):
+        return info("Produto final", "Cômputo 2026 - reporte com as classes 1 a 5 pela VS dentro dos projetos", R_COMP,
+                    "gerar_reporte_vs_projetos.py (Estimativa_VS_Classes_1a5)", "",
+                    rf"{G}\Computo_Planaveg_2026\Reporte_Final_VS_projetos\ ", "não - produto final",
+                    "Versão de 30/11/2026: classes 1 a 5 só com a VS qualificada dentro dos polígonos; classes 6 a 11 "
+                    "iguais ao Reporte_Final; não substitui o Reporte_Final no backup")
+    if p.startswith("computo_planaveg_2026/estimativa_vs_classes_1a5/"):
+        return info("Relatório", "Cômputo 2026 - VS dentro dos projetos (classes 1 a 5), arranjos e atributos", R_COMP,
+                    "estimar_vs_classes_1a5.py, arranjos_vs_projetos.py, gerar_reporte_vs_projetos.py", "",
+                    rf"{G}\Computo_Planaveg_2026\Estimativa_VS_Classes_1a5\ ", "não - registro",
+                    "Scripts, CSVs por peça e planilhas de 17/11 a 30/11/2026")
+    if p.startswith("computo_planaveg_2026/estimativas_fpnd_car/"):
+        return info("Relatório", "Cômputo 2026 - FPND Tipo B e CAR não usado", R_COMP, "", "",
+                    rf"{G}\Computo_Planaveg_2026\Estimativas_FPND_CAR\ ", "não - registro",
+                    "Cruzamentos de 25/10 a 04/11/2026 (Computo_Planaveg_2026_FPND_TipoB_CNFP2025.xlsx)")
+    if p.startswith("_registros_planaveg_temp"):
+        return info("Registro", "Todas", obs="Scripts auxiliares, logs e CSVs soltos da pasta de trabalho D:\\PLANAVEG_TEMP (dez/2026); "
+                    "caminhos internos = caminho de origem")
     if p.startswith("computo_planaveg_2026/reporte_final/"):
         total = stem == "Planaveg_2026_Total"
         return info("Produto final", "Cômputo 2026 - reporte", R_COMP, "gerar_geopackages_finais.py",
@@ -353,6 +371,8 @@ def destino_rel(rel, codigo, grupo, membro=None):
         return ""
     if rel.lower() == REGISTROS.lower():
         return "" if membro else REGISTROS            # o zip de registros é copiado inteiro, sem extrair
+    if rel.lower().startswith("_registros_planaveg_temp"):
+        return "" if membro else PurePosixPath(rel).name   # idem: copiado inteiro, sem extrair (dez/2026)
     if not membro and rel.lower().endswith(".zip"):
         return ""                                    # restaura-se o conteúdo do zip
     pasta = PurePosixPath(rel.lower()).parent.as_posix()

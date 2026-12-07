@@ -21,6 +21,7 @@ repositórios de processamento:
 | `organizar_backup.py` | Mantém o backup: consolida registros e gera o `_manifesto_backup.csv` |
 | `complementar_backup.py` | Acrescenta ao backup os insumos e a pasta de trabalho da conformidade SICAR x INCRA |
 | `atualizar_backup.py` | Leva para o backup as mudanças feitas numa cópia restaurada (só regrava os zips que mudaram) |
+| `limpar_planaveg_temp.py` | Libera espaço: apaga as pastas de zips substituídos e a pasta de trabalho, só depois de conferir por CRC que tudo está no backup (dez/2026) |
 | `manifesto/_manifesto_backup.csv` | Cópia do manifesto (o original fica na raiz do backup) |
 
 Os scripts usam só a biblioteca padrão do Python (3.10 ou mais recente); não precisam do
@@ -46,6 +47,10 @@ Quase tudo está em `.zip`; cada zip guarda os arquivos de uma pasta de trabalho
 | `Computo_Planaveg_2026\Hierarquia\TierN_*` | Classes 1 a 11 do cômputo; `TierN_*_por_uf.zip` = arquivos por UF das classes do CAR | `Computo_Planaveg_2026\TierN_*` |
 | `Computo_Planaveg_2026\Reporte_Final` | Reporte final (Total e uma camada por classe, duas versões da VS) | `Computo_Planaveg_2026\Reporte_Final` |
 | `Computo_Planaveg_2026\Visualizacao` | Produto de visualização (Brasil, por UF e logs) | `Computo_Planaveg_2026\Visualizacao` |
+| `Computo_Planaveg_2026\Reporte_Final_VS_projetos` | Reporte com as classes 1 a 5 contadas só pela VS qualificada dentro dos projetos (30/11/2026; classes 6 a 11 iguais ao `Reporte_Final`) | `Computo_Planaveg_2026\Reporte_Final_VS_projetos` |
+| `Computo_Planaveg_2026\Estimativa_VS_Classes_1a5` | VS dentro dos projetos por peça, arranjos de implementação, atributos dos projetos sem VS e os scripts dessas análises (17 a 30/11/2026) | `Computo_Planaveg_2026\Estimativa_VS_Classes_1a5` |
+| `Computo_Planaveg_2026\Estimativas_FPND_CAR` | Cruzamentos do cômputo e da VS com as FPND Tipo B e com o CAR não usado (25/10 a 04/11/2026) | `Computo_Planaveg_2026\Estimativas_FPND_CAR` |
+| `_Registros_PLANAVEG_TEMP_202612.zip` | Scripts auxiliares, logs e CSVs soltos da pasta de trabalho `D:\PLANAVEG_TEMP` | copiado sem extrair |
 | `Computo_Planaveg_2025` | Reporte do cômputo 2025 (referência) | `Computo_Planaveg_2025` |
 | `_Registros_Processamento.zip` | Logs e progresso das rodadas de processamento | copiado sem extrair |
 | `_manifesto_backup.csv` | Inventário do backup (ver abaixo) | — |
@@ -220,3 +225,28 @@ Sem opções, `organizar_backup.py` simula a consolidação de registros soltos 
 `_Registros_Processamento.zip`; `--executar` a aplica. As regras de classificação (repositório,
 scripts, caminho no código) ficam em `classificar()`, no próprio script; atualize-as quando os
 repositórios de processamento mudarem.
+
+
+## Manutenção de dezembro/2026: liberar espaço em D: e F:
+
+A pasta de trabalho `D:\PLANAVEG_TEMP` é uma cópia restaurada do backup usada nas rodadas de
+outubro e novembro, e as pastas `F:\BKP_PLANAVEG_substituidos_<data>` guardam os zips antigos
+que o `atualizar_backup.py` tirou do backup. O `limpar_planaveg_temp.py` apaga as duas, na
+ordem abaixo, sem perder o que só existe em `D:` (tudo simula até receber `--executar`):
+
+```powershell
+cd C:\Users\User\OneDrive\Documentos\GitHub\backup_planaveg_2026
+python limpar_planaveg_temp.py substituidos              # confere e mostra o que sai (~112 GB)
+python limpar_planaveg_temp.py substituidos --executar
+python limpar_planaveg_temp.py incluir --executar        # zipa no backup o que só está em D:
+python organizar_backup.py --so-manifesto                # regrava o manifesto
+copy F:\BKP_PLANAVEG\_manifesto_backup.csv manifesto\
+python limpar_planaveg_temp.py conferir-d                # CRC de todos os arquivos de D: (~115 GB)
+python limpar_planaveg_temp.py apagar-d --executar       # só apaga se não houver pendências
+```
+
+Ficam fora do backup, por serem versões anteriores: as visualizações v1.1, v1.2 e as duas v2.0
+soltas na raiz de `D:\PLANAVEG_TEMP`, as pastas `_anterior_v1.0`, `_anterior_v1.1` e
+`_anterior_v1.2.1` (classe 4 antes de PANGIA/FUNBIO/ASL), os `Total_FORA*.gpkg` e os
+checkpoints `.pkl`. A conferência grava `F:\BKP_PLANAVEG\_conferencia_D_PLANAVEG_TEMP.csv` com o
+lugar de cada arquivo de `D:` no backup.
