@@ -232,7 +232,10 @@ repositórios de processamento mudarem.
 A pasta de trabalho `D:\PLANAVEG_TEMP` é uma cópia restaurada do backup usada nas rodadas de
 outubro e novembro, e as pastas `F:\BKP_PLANAVEG_substituidos_<data>` guardam os zips antigos
 que o `atualizar_backup.py` tirou do backup. O `limpar_planaveg_temp.py` apaga as duas, na
-ordem abaixo, sem perder o que só existe em `D:` (tudo simula até receber `--executar`):
+ordem abaixo, sem perder o que só existe em `D:` (tudo simula até receber `--executar`).
+O `rodar_limpeza_dez2026.ps1` roda essa sequência inteira, pedindo confirmação antes de cada etapa
+(`powershell -ExecutionPolicy Bypass -File .\rodar_limpeza_dez2026.ps1`; `-Inicio N` retoma da etapa N).
+Os comandos equivalentes, um a um:
 
 ```powershell
 cd C:\Users\User\OneDrive\Documentos\GitHub\backup_planaveg_2026

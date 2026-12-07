@@ -14,6 +14,9 @@ Etapas (cada uma só SIMULA, a menos que receba --executar; rode na ordem):
                       arquivos soltos da raiz (scripts, logs, CSVs)       -> _Registros_PLANAVEG_TEMP_202612.zip
                     Cada zip é gravado como .novo, conferido (CRC de todos os membros) e só
                     então renomeado. Depois: python organizar_backup.py --so-manifesto
+  2b. incluir-pendentes  Leva para o backup os arquivos que a última conferência (etapa 3) marcou como
+                    PENDENTE, num zip próprio (_Registros_PLANAVEG_TEMP_202612_pendentes.zip),
+                    com o caminho relativo a D:\PLANAVEG_TEMP. Depois, rode a etapa 3 de novo.
   3. conferir-d     Lê TODOS os arquivos de D:\PLANAVEG_TEMP e confere, por tamanho e CRC32,
                     que cada um está no backup (dentro de um zip ou como arquivo solto).
                     Arquivos de versões anteriores listados em DESCARTAVEIS são aceitos sem
@@ -194,6 +197,33 @@ def etapa_incluir(a):
     return 0 if ok else 1
 
 
+def etapa_incluir_pendentes(a):
+    csv_conf = a.backup / "_conferencia_D_PLANAVEG_TEMP.csv"
+    if not csv_conf.exists():
+        print("Rode antes a etapa conferir-d.")
+        return 1
+    with open(csv_conf, encoding="utf-8-sig") as f:
+        pend = [l["arquivo"] for l in csv.DictReader(f, delimiter=";") if l["status"].startswith("PENDENTE")]
+    itens = [(a.temp / r, r) for r in pend if (a.temp / r).is_file()]
+    if not itens:
+        print("Nenhum arquivo pendente na última conferência.")
+        return 0
+    for _, r in itens:
+        print(f"  {r}")
+    destino = a.backup / REGISTROS_TEMP.replace(".zip", "_pendentes.zip")
+    if destino.exists():                 # rodar de novo: junta com o que já estava no zip
+        with zipfile.ZipFile(destino) as z:
+            ja = set(z.namelist())
+        itens += [(None, n) for n in ja if n not in {r for _, r in itens}]
+        if any(p is None for p, _ in itens):
+            print("  (o zip de pendentes já existe: apague-o ou rode a conferência antes; nada foi gravado)")
+            return 1
+    ok = gravar_zip_conferido(itens, destino, a.executar)
+    print("\nAgora: python organizar_backup.py --so-manifesto  e  python limpar_planaveg_temp.py conferir-d"
+          if a.executar else "\nSimulação. Rode com --executar.")
+    return 0 if ok else 1
+
+
 # ---------------------------------------------------------------------------
 # 3/4. conferência de D: contra o backup
 # ---------------------------------------------------------------------------
@@ -291,7 +321,7 @@ def etapa_apagar_d(a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("etapa", choices=["substituidos", "incluir", "conferir-d", "apagar-d"])
+    ap.add_argument("etapa", choices=["substituidos", "incluir", "incluir-pendentes", "conferir-d", "apagar-d"])
     ap.add_argument("--executar", action="store_true")
     ap.add_argument("--backup", type=Path, default=BACKUP)
     ap.add_argument("--temp", type=Path, default=TEMP)
@@ -299,7 +329,7 @@ def main():
     a = ap.parse_args()
     if not (a.backup / "_manifesto_backup.csv").exists():
         sys.exit(f"Backup não encontrado em {a.backup}")
-    f = {"substituidos": etapa_substituidos, "incluir": etapa_incluir,
+    f = {"substituidos": etapa_substituidos, "incluir": etapa_incluir, "incluir-pendentes": etapa_incluir_pendentes,
          "conferir-d": etapa_conferir, "apagar-d": etapa_apagar_d}[a.etapa]
     sys.exit(f(a))
 
